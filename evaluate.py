@@ -45,7 +45,7 @@ def evaluate(agent,live=False):
 if __name__=='__main__':
     live='--model' in sys.argv
     model=LocalModel(enabled=live)
-    if live and not model.chat:sys.exit('请先设置 BOARD_CHAT 并启动本机模型；未执行模型评测。')
+    if live and not model.chat:sys.exit('请先配置模型（BOARD_PROVIDER=deepseek/deepseek-local/cloud/local）；未执行模型评测。')
     out=evaluate(Agent(model),live)
     Journal().save('model' if live else 'baseline',out)
     print('回归 {passed}/{n}；向量前三命中 {hits}/{queries}；资料答复要点 {points}/{point_n}'.format(**out))

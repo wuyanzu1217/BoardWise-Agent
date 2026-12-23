@@ -1,6 +1,6 @@
 """Web 入口。浏览器只连本机 FastAPI；不要将本服务暴露到公网。"""
-import json,webbrowser,threading,sys
-from fastapi import FastAPI,HTTPException
+import json,os,secrets,webbrowser,threading,sys
+from fastapi import FastAPI,HTTPException,Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -24,7 +24,19 @@ def page():
 
 def create(folder=ROOT/'runtime',model=None):
     service=FastAPI(title='BoardWise-Agent · Public Demo',docs_url=None,redoc_url=None)
-    service.add_middleware(TrustedHostMiddleware,allowed_hosts=['localhost','127.0.0.1','testserver'])
+    hosts=[h.strip() for h in os.getenv('BOARD_ALLOWED_HOSTS','localhost,127.0.0.1,testserver').split(',') if h.strip()]
+    service.add_middleware(TrustedHostMiddleware,allowed_hosts=hosts)
+    token=os.getenv('BOARD_ACCESS_TOKEN','').strip()
+    if token:
+        @service.middleware('http')
+        async def require_token(request:Request,call_next):
+            # Optional shared token for LAN/container use; header only,
+            # constant-time compare, never logged.
+            if request.url.path.startswith('/api/') and not secrets.compare_digest(
+                    request.headers.get('x-board-token',''),token):
+                from fastapi.responses import JSONResponse
+                return JSONResponse({'detail':'需要访问令牌'},status_code=401)
+            return await call_next(request)
     agent=Agent(model,folder/'vectors.db')
     journal=Journal(folder/'journal.db')
     @service.get('/',response_class=HTMLResponse)
@@ -50,7 +62,8 @@ def create(folder=ROOT/'runtime',model=None):
         return report
     @service.get('/api/status')
     def status():return {'entries':len(DB['rows']),'chat_configured':bool(agent.model.chat),
-                         'embedding_configured':bool(agent.model.embed)}
+                         'embedding_configured':bool(agent.model.embed),
+                         **agent.model.describe()}
     return service
 
 if __name__=='__main__':
@@ -58,5 +71,6 @@ if __name__=='__main__':
     app=create()
     if '--no-browser' not in sys.argv:
         threading.Timer(1.4,lambda:webbrowser.open('http://127.0.0.1:8765')).start()
-    uvicorn.run(app,host='127.0.0.1',port=8765,access_log=False)
+    uvicorn.run(app,host=os.getenv('BOARD_HOST','127.0.0.1'),
+                port=int(os.getenv('BOARD_APP_PORT','8765')),access_log=False)
 

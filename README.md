@@ -4,7 +4,7 @@
 
 [中文文档](README.zh-CN.md) · [Architecture](#architecture) · [Interactive offline replay](docs/demo.html) · [Demo video](docs/assets/demo.mp4)
 
-![Offline regression test data](https://img.shields.io/badge/regression-46%2F46-21845d) ![Tests](https://img.shields.io/badge/local_tests-11%2F11-21845d) ![Python](https://img.shields.io/badge/Python-3.11%2B-3371a8) ![License](https://img.shields.io/badge/license-MIT-576e75)
+[![Offline tests](https://github.com/wuyanzu1217/BoardWise-Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/wuyanzu1217/BoardWise-Agent/actions/workflows/ci.yml) ![Offline regression test data](https://img.shields.io/badge/regression-46%2F46-21845d) ![Tests](https://img.shields.io/badge/local_tests-11%2F11-21845d) ![Python](https://img.shields.io/badge/Python-3.11%2B-3371a8) ![License](https://img.shields.io/badge/license-MIT-576e75)
 
 ![BoardWise public demo: actual offline API output visualization](docs/assets/overview.png)
 
@@ -77,20 +77,51 @@ python -m unittest -v
 | Unit and HTTP tests | 11/11 | Tool protocol stubs, boundary handling, persistence, and API contracts |
 | Real LLM evaluation | Not performed | No production accuracy claim |
 
-See [validation notes](docs/validation.md). CI configuration is included; hosted GitHub Actions results are pending an actual repository push.
+See [validation notes](docs/validation.md). GitHub Actions runs the offline test suite and regression evaluation on Ubuntu and macOS (Python 3.11/3.12) for every push.
 
-## Optional local models
+## Optional models: local, DeepSeek, or cloud
 
-If a local service exposes compatible `/v1/embeddings` or `/v1/chat/completions`, set the model names you actually installed:
+The default is fully offline. Setting `BOARD_PROVIDER` opts into a model;
+see [model providers](docs/model-providers.md) for full instructions.
 
 ```bash
-export BOARD_CHAT="your-local-tool-capable-model"
-export BOARD_EMBED="your-local-embedding-model"
-export BOARD_PORT=11434
+# DeepSeek cloud API
+export BOARD_PROVIDER=deepseek
+export BOARD_API_KEY="sk-..."          # never commit a real key
+python app.py
+
+# DeepSeek local via Ollama (rules pick the tool, model only drafts)
+ollama pull deepseek-r1:7b
+export BOARD_PROVIDER=deepseek-local
+python app.py
+
+# Any OpenAI-compatible cloud endpoint
+export BOARD_PROVIDER=cloud
+export BOARD_BASE_URL=https://your-provider.example/v1
+export BOARD_API_KEY="..."
+export BOARD_CHAT=your-chat-model
 python app.py
 ```
 
-Either model is optional. The application only calls loopback HTTP and does not follow redirects. The local service must itself be configured for local inference. Chat requests use `tools`, `tool_choice=required` and structured `tool_calls`. A valid search may trigger a second request to draft an answer with source IDs. The draft is screened for reference IDs and new numbers, not semantic correctness. Tool calling is verified with API stubs; no specific real model is certified. See [implementation notes](docs/engineering.md) for the flow and model evaluation command.
+In every mode the model may only propose one of the two whitelisted tools
+with the original question copied verbatim; Python validates and executes,
+and drafts are screened for citation IDs and new numbers. Cloud modes send
+the question and retrieved facts to the provider; non-loopback endpoints
+must be https and redirects are rejected. DeepSeek has no embeddings API,
+so retrieval stays on local LSA + keywords in that mode.
+
+## Knowledge import and Docker
+
+`python import_notes.py rows.csv` previews reviewed rows (`.md`, `.csv`,
+`.tsv`, `.json`; template in `data/import-template.csv`); add `--apply` to
+write them into the catalog after schema validation.
+
+```bash
+docker compose up --build   # http://127.0.0.1:8765
+```
+
+Set `BOARD_ACCESS_TOKEN` to require an `X-Board-Token` header on `/api/*`
+before exposing the service beyond your own machine.
 
 ## Layout
 
@@ -99,7 +130,8 @@ app.py               FastAPI entry point
 agent.py             Tool schema, guards and router
 engine.py            Domain rules and calculations
 vectors.py           Vector store and ranking
-local_model.py       Optional loopback model adapter
+model_client.py      Model providers (local / DeepSeek / cloud)
+local_model.py       Backward-compatible import shim
 journal.py           SQLite event journal
 evaluate.py          Regression and draft evaluation
 data/                Synthetic source documents and catalog
@@ -112,7 +144,7 @@ docs/                Architecture, media and documentation
 
 ## Scope
 
-A local single-user prototype, not a deployed enterprise service. No authentication, customer messaging, autonomous multi-step execution or production integrations. Topic recognition is domain-specific and may miss unfamiliar phrasing. All product specifications are fictional and must not be used for purchasing, engineering or construction.
+A local single-user prototype, not a deployed enterprise service. Optional shared-token auth exists for LAN/container use, but there are no user accounts, customer messaging, autonomous multi-step execution or production integrations. Topic recognition is domain-specific and may miss unfamiliar phrasing. All product specifications are fictional and must not be used for purchasing, engineering or construction.
 
 MIT license for this public demonstration code and original documentation; dependencies retain their own licenses.
 

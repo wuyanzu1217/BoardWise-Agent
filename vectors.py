@@ -59,7 +59,7 @@ class VectorStore:
                 docs=self.load(key,lambda:self.model.vectors(self.docs))
                 query=unit(self.model.vectors((q,))[0])
                 if docs.shape[1:]!=query.shape: raise ValueError('模型维度不同')
-                name='本机 Embedding'
+                name=getattr(self.model,'embed_label','本机 Embedding')
             except (ValueError,KeyError,TypeError,OSError,IndexError,AttributeError,OverflowError):
                 fallback=True
         if name==self.local:

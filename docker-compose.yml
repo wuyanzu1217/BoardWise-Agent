@@ -1,0 +1,14 @@
+services:
+  boardwise:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      # Change before exposing beyond your own machine.
+      BOARD_ACCESS_TOKEN: ${BOARD_ACCESS_TOKEN:-}
+      BOARD_ALLOWED_HOSTS: localhost,127.0.0.1
+      BOARD_PROVIDER: ${BOARD_PROVIDER:-offline}
+      BOARD_CHAT: ${BOARD_CHAT:-}
+      BOARD_API_KEY: ${BOARD_API_KEY:-}
+    volumes:
+      - ./runtime:/app/runtime

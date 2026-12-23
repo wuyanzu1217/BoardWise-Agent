@@ -56,7 +56,7 @@ class Agent:
         errors=[]
         attempts=0
         exceptions=(ValueError,TypeError,KeyError,IndexError,AttributeError,OSError,OverflowError)
-        if self.model.chat:
+        if self.model.chat and getattr(self.model,'tool_mode','auto')!='off':
             try:
                 attempts+=1
                 msg=self.chat(messages,True)
@@ -78,9 +78,16 @@ class Agent:
         result=HANDLERS[name](q,ctx,rank)
         draft=''
         facts={r['id']:r['answer'] for r in result['refs']}
-        if route=='模型' and result['state']=='ok' and name==SEARCH and len(facts)<=5:
-            messages.append({'role':'tool','tool_call_id':call['id'],
-                             'content':json.dumps({'facts':facts},ensure_ascii=False)})
+        if self.model.chat and result['state']=='ok' and name==SEARCH and len(facts)<=5:
+            if route=='模型':
+                messages.append({'role':'tool','tool_call_id':call['id'],
+                                 'content':json.dumps({'facts':facts},ensure_ascii=False)})
+            else:
+                # Rules picked the tool (e.g. local DeepSeek): the model only
+                # drafts from facts, it never chooses or runs a tool.
+                messages.append({'role':'user','content':json.dumps(
+                    {'facts':facts,'要求':'仅根据 facts 写中文短答，每条用 [编号] 标注'},
+                    ensure_ascii=False)})
             try:
                 attempts+=1
                 text=self.chat(messages)['content'].strip()
