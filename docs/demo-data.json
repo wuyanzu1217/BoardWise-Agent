@@ -1,0 +1,400 @@
+{
+  "status": {
+    "entries": 42,
+    "chat_configured": false,
+    "embedding_configured": false
+  },
+  "results": [
+    {
+      "no": "01",
+      "title": "跨产品检索",
+      "question": "A板和B板宽度都能定制吗？",
+      "state": "ok",
+      "products": [
+        "C",
+        "S"
+      ],
+      "topics": [
+        "size"
+      ],
+      "refs": [
+        {
+          "id": "C01",
+          "product": "C",
+          "topics": [
+            "size"
+          ],
+          "title": "板幅",
+          "quote": "固定宽度 1000 mm，长度为 2100 或 2500 mm。宽度不支持非标定制。",
+          "answer": "固定宽度 1000 mm，长度为 2100 或 2500 mm。宽度不支持非标定制。",
+          "review": false,
+          "source": "data/sample_C.md",
+          "loc": "§ C01"
+        },
+        {
+          "id": "S01",
+          "product": "S",
+          "topics": [
+            "size"
+          ],
+          "title": "幅面与尺寸",
+          "quote": "常规幅面宽 450 或 900 mm，长度 2200 mm；特殊尺寸需确认。",
+          "answer": "常规幅面宽 450 或 900 mm，长度 2200 mm；特殊尺寸需确认。",
+          "review": false,
+          "source": "data/sample_S.md",
+          "loc": "§ S01"
+        }
+      ],
+      "missing": [],
+      "calc": null,
+      "mode": "LSA-32 + 关键词 · 规则选工具",
+      "elapsed": 4.48,
+      "draft": "",
+      "search": {
+        "backend": "LSA-32",
+        "dim": 32,
+        "fallback": false,
+        "top": [
+          {
+            "id": "C01",
+            "title": "板幅",
+            "cos": 0.9233
+          },
+          {
+            "id": "S01",
+            "title": "幅面与尺寸",
+            "cos": 0.4988
+          },
+          {
+            "id": "P13",
+            "title": "安装",
+            "cos": 0.3148
+          },
+          {
+            "id": "C13",
+            "title": "价格与质保",
+            "cos": 0.2745
+          },
+          {
+            "id": "C02",
+            "title": "标称厚度",
+            "cos": 0.2739
+          }
+        ]
+      },
+      "tool": "search_notes",
+      "route": "规则",
+      "errors": [],
+      "attempts": 0,
+      "event_id": 1
+    },
+    {
+      "no": "02",
+      "title": "工具调用",
+      "question": "A板墙宽4.2米要几张？",
+      "state": "ok",
+      "products": [
+        "C"
+      ],
+      "topics": [
+        "size"
+      ],
+      "refs": [
+        {
+          "id": "C01",
+          "product": "C",
+          "topics": [
+            "size"
+          ],
+          "title": "板幅",
+          "quote": "固定宽度 1000 mm，长度为 2100 或 2500 mm。宽度不支持非标定制。",
+          "answer": "固定宽度 1000 mm，长度为 2100 或 2500 mm。宽度不支持非标定制。",
+          "review": false,
+          "source": "data/sample_C.md",
+          "loc": "§ C01"
+        }
+      ],
+      "missing": [],
+      "calc": "按单面竖铺、整板通高估算，至少需要 5 张（4200 ÷ 1000，向上取整）。未计门窗、拼缝与损耗，不是下单数量。",
+      "mode": "LSA-32 + 关键词 · 规则选工具",
+      "elapsed": 2.79,
+      "draft": "",
+      "search": {
+        "backend": "LSA-32",
+        "dim": 32,
+        "fallback": false,
+        "top": [
+          {
+            "id": "C01",
+            "title": "板幅",
+            "cos": 0.8895
+          },
+          {
+            "id": "S01",
+            "title": "幅面与尺寸",
+            "cos": 0.4318
+          },
+          {
+            "id": "P06",
+            "title": "墙面形状",
+            "cos": 0.3952
+          },
+          {
+            "id": "P13",
+            "title": "安装",
+            "cos": 0.3544
+          },
+          {
+            "id": "S04",
+            "title": "表面效果",
+            "cos": 0.289
+          }
+        ]
+      },
+      "tool": "estimate_panels",
+      "route": "规则",
+      "errors": [],
+      "attempts": 0,
+      "event_id": 2
+    },
+    {
+      "no": "03",
+      "title": "人工复核",
+      "question": "A板墙宽4.2米有门窗要几张？",
+      "state": "review",
+      "products": [
+        "C"
+      ],
+      "topics": [
+        "size"
+      ],
+      "refs": [
+        {
+          "id": "C01",
+          "product": "C",
+          "topics": [
+            "size"
+          ],
+          "title": "板幅",
+          "quote": "固定宽度 1000 mm，长度为 2100 或 2500 mm。宽度不支持非标定制。",
+          "answer": "固定宽度 1000 mm，长度为 2100 或 2500 mm。宽度不支持非标定制。",
+          "review": false,
+          "source": "data/sample_C.md",
+          "loc": "§ C01"
+        }
+      ],
+      "missing": [],
+      "calc": "需要核对排版图，不按单面整板直接估算。",
+      "mode": "LSA-32 + 关键词 · 规则选工具",
+      "elapsed": 1.14,
+      "draft": "",
+      "search": {
+        "backend": "LSA-32",
+        "dim": 32,
+        "fallback": false,
+        "top": [
+          {
+            "id": "S10",
+            "title": "测量记录",
+            "cos": 0.7471
+          },
+          {
+            "id": "C01",
+            "title": "板幅",
+            "cos": 0.6322
+          },
+          {
+            "id": "S01",
+            "title": "幅面与尺寸",
+            "cos": 0.2783
+          },
+          {
+            "id": "P06",
+            "title": "墙面形状",
+            "cos": 0.2717
+          },
+          {
+            "id": "P13",
+            "title": "安装",
+            "cos": 0.2283
+          }
+        ]
+      },
+      "tool": "estimate_panels",
+      "route": "规则",
+      "errors": [],
+      "attempts": 0,
+      "event_id": 3
+    },
+    {
+      "no": "04",
+      "title": "资料不足",
+      "question": "A板导热系数是多少？",
+      "state": "unknown",
+      "products": [
+        "C"
+      ],
+      "topics": [],
+      "refs": [],
+      "missing": [
+        "未收录的参数或编号"
+      ],
+      "calc": null,
+      "mode": "LSA-32 + 关键词 · 规则选工具",
+      "elapsed": 0.97,
+      "draft": "",
+      "search": {
+        "backend": "LSA-32",
+        "dim": 32,
+        "fallback": false,
+        "top": [
+          {
+            "id": "P05",
+            "title": "载荷限制",
+            "cos": 0.9621
+          },
+          {
+            "id": "C11",
+            "title": "宣传文案",
+            "cos": 0.2432
+          },
+          {
+            "id": "C08",
+            "title": "饰面色系",
+            "cos": 0.1565
+          },
+          {
+            "id": "S13",
+            "title": "质量证明",
+            "cos": 0.0557
+          },
+          {
+            "id": "P07",
+            "title": "结构示意",
+            "cos": 0.0557
+          }
+        ]
+      },
+      "tool": "search_notes",
+      "route": "规则",
+      "errors": [],
+      "attempts": 0,
+      "event_id": 4
+    }
+  ],
+  "evaluation": {
+    "n": 46,
+    "passed": 46,
+    "state": 46,
+    "refs": 46,
+    "hits": 37,
+    "queries": 41,
+    "points": 10,
+    "point_n": 10,
+    "drafts": 0,
+    "matched": 0,
+    "attempts": 0,
+    "model_routes": 0,
+    "fallbacks": 0,
+    "failures": [],
+    "samples": [],
+    "misses": [
+      "A板何时发货",
+      "A板几块钱",
+      "B板肤色有哪些颜色",
+      "C板能挂20kg吗"
+    ]
+  },
+  "journal": {
+    "events": [
+      {
+        "id": 4,
+        "vote": null,
+        "state": "unknown",
+        "route": "规则",
+        "tool": "search_notes",
+        "elapsed": 0.97,
+        "errors": [],
+        "attempts": 0,
+        "ids": [],
+        "backend": "LSA-32",
+        "draft": false
+      },
+      {
+        "id": 3,
+        "vote": null,
+        "state": "review",
+        "route": "规则",
+        "tool": "estimate_panels",
+        "elapsed": 1.14,
+        "errors": [],
+        "attempts": 0,
+        "ids": [
+          "C01"
+        ],
+        "backend": "LSA-32",
+        "draft": false
+      },
+      {
+        "id": 2,
+        "vote": null,
+        "state": "ok",
+        "route": "规则",
+        "tool": "estimate_panels",
+        "elapsed": 2.79,
+        "errors": [],
+        "attempts": 0,
+        "ids": [
+          "C01"
+        ],
+        "backend": "LSA-32",
+        "draft": false
+      },
+      {
+        "id": 1,
+        "vote": 1,
+        "state": "ok",
+        "route": "规则",
+        "tool": "search_notes",
+        "elapsed": 4.48,
+        "errors": [],
+        "attempts": 0,
+        "ids": [
+          "C01",
+          "S01"
+        ],
+        "backend": "LSA-32",
+        "draft": false
+      }
+    ],
+    "reports": {
+      "baseline": {
+        "n": 46,
+        "passed": 46,
+        "state": 46,
+        "refs": 46,
+        "hits": 37,
+        "queries": 41,
+        "points": 10,
+        "point_n": 10,
+        "drafts": 0,
+        "matched": 0,
+        "attempts": 0,
+        "model_routes": 0,
+        "fallbacks": 0,
+        "failures": [],
+        "samples": [],
+        "misses": [
+          "A板何时发货",
+          "A板几块钱",
+          "B板肤色有哪些颜色",
+          "C板能挂20kg吗"
+        ]
+      }
+    },
+    "total": 4,
+    "voted": 1,
+    "good": 1
+  },
+  "note": "Actual offline HTTP test output. Synthetic product data; no real LLM request."
+}

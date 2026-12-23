@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 620" width="940" height="620">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#658179"/></marker></defs>
+<rect width="940" height="620" rx="24" fill="#f4f7f6"/>
+<g font-family="Arial,sans-serif" fill="#153f36"><text x="38" y="42" font-size="24" font-weight="700">BoardWise-Agent / system architecture</text><text x="38" y="66" font-size="13" fill="#537069">Local-first product knowledge assistant · public demonstration</text></g>
+<g stroke="#658179" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M470 137 V157"/><path d="M470 228 V255 H213 V276"/><path d="M470 255 H727 V276"/><path d="M213 366 V386 H470 V405"/><path d="M727 366 V386 H470 V405"/><path d="M470 475 V500"/></g>
+<g stroke="#aac1b8" stroke-width="1.5"><rect x="290" y="93" width="360" height="44" rx="12" fill="#fff"/><rect x="255" y="159" width="430" height="69" rx="13" fill="#d8efe6"/><rect x="34" y="277" width="358" height="89" rx="12" fill="#e3edf9"/><rect x="548" y="277" width="358" height="89" rx="12" fill="#fff0d8"/><rect x="255" y="407" width="430" height="68" rx="13" fill="#d8efe6"/><rect x="255" y="503" width="430" height="64" rx="13" fill="#eae4f9"/></g>
+<g text-anchor="middle" font-family="Arial,sans-serif" fill="#173f36">
+<text x="470" y="120" font-size="17" font-weight="700">Web UI / FastAPI</text>
+<text x="470" y="183" font-size="17" font-weight="700">Agent router · agent.py</text><text x="470" y="203" font-size="13">Rule or model tool request / validate arguments</text>
+<text x="213" y="301" font-size="17" font-weight="700">Hybrid retrieval</text><text x="213" y="322" font-size="13">LSA or local embeddings + keyword scoring</text><text x="213" y="343" font-size="13">SQLite vectors / fictional sample catalog</text>
+<text x="727" y="301" font-size="17" font-weight="700">Bounded tool dispatch</text><text x="727" y="322" font-size="13">search_notes / estimate_panels</text><text x="727" y="343" font-size="13">Unit conversion and deterministic calculation</text>
+<text x="470" y="431" font-size="17" font-weight="700">Grounded result · engine.py</text><text x="470" y="452" font-size="13">References / review / fallback / optional draft</text>
+<text x="470" y="527" font-size="17" font-weight="700">Evaluation &amp; journal</text><text x="470" y="548" font-size="13">Regression / citations / timing / human feedback</text></g>
+<text x="38" y="598" font-size="12" font-family="Arial,sans-serif" fill="#537069">Both tools use retrieval; the calculator additionally applies verified parameters. No hosted production connection in this edition.</text>
+</svg>

@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>材知 · 评测与日志</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#193f38;font:15px/1.7 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:32px 5vw}
+a{color:#216856;text-decoration:none}header,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button{border:0;background:#19624f;color:white;padding:12px 18px;border-radius:10px;cursor:pointer;font-weight:600}button:disabled{opacity:.55}
+h1,h2,p{margin:8px 0}h2{font-size:18px}small,p{color:#60756f}section,article{background:white;border:1px solid #dce6e0;border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin:18px 0}.card{border-radius:12px;background:#eff6f2;padding:14px}
+strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}summary{cursor:pointer;color:#1a6551}table{border-collapse:collapse;white-space:nowrap;font-size:13px;width:100%;text-align:left}
+td,th{padding:11px 10px;border-bottom:1px solid #e6ece9}th{color:#63766e}#log{overflow:auto}.fail{color:#974920}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{font-size:13px}code{color:#19624f}
+</style><main><a href="/" >← 材知问答</a><header><h1>评测与日志</h1><button id="run">运行离线评测</button></header>
+<p id="msg" role="status"></p><div id="results"></div>
+<section><div class="row"><h2>问答记录</h2><a href="/report">刷新 ↻</a></div><div id="stats"></div>
+<p>仅展示最近 30 次，合计按最近 1000 次统计。仅记元数据，不保存提问原文。评测不计入问答。</p><div id="log"></div></section>
+</main><script>
+const el=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function cards(a){return '<div class="grid">'+a.map(([t,n])=>'<div class="card">'+t+'<strong>'+n+'</strong></div>').join('')+'</div>'}
+function report(r,live){
+ if(!r)return '<article><h2>'+(live?'本机模型 · 尚未评测':'离线基线 · 待运行')+'</h2><p>'+(live?'配置本地模型后，在终端执行 python evaluate.py --model。':'点击右上角按钮，用固定题库测试当前版本。')+'</p></article>'
+ let a=[['综合回归',r.passed+'/'+r.n],['向量前三命中',r.hits+'/'+r.queries],['主答复要点',r.points+'/'+r.point_n]]
+ if(live)a.push(['模型选工具',r.model_routes+'/'+r.n],['抽查草稿覆盖',r.drafts+'/'+r.point_n],['草稿要点初筛',r.drafts?r.matched+'/'+r.drafts:'暂无'])
+ return '<article><div class="row"><h2>'+(live?'本机模型测试':'离线基线')+'</h2><small>'+esc(r.ts)+'</small></div>'+cards(a)+
+ '<p>综合回归检查状态、引用集合与指定计算结果。向量前三命中指至少一条正确依据进入候选前三。要点按关键词抽查，不能代替人工判断。</p>'+
+ '<details><summary>查看未命中的题目与回归差异</summary><p>前三未命中：'+esc(r.misses.join('；')||'无')+'</p><pre>'+esc(r.failures.length?JSON.stringify(r.failures,null,2):'回归无差异')+'</pre></details>'+
+ (live?'<details><summary>查看抽查草稿 · 对话请求 '+r.attempts+' 次 / 异常题 '+r.fallbacks+' 道</summary><pre>'+esc(JSON.stringify(r.samples,null,2))+'</pre></details>':'')+'</article>'
+}
+async function load(){
+ let d=await (await fetch('/api/report')).json()
+ el('results').innerHTML=report(d.reports.baseline,false)+report(d.reports.model,true)
+ el('stats').innerHTML=cards([['提问次数',d.total],['已人工核对',d.voted],['标记正确',d.voted?d.good+'/'+d.voted:'暂无']])
+ let state={ok:'有依据',review:'待复核',unknown:'资料不足',clarify:'待补充'}
+ el('log').innerHTML=d.events.length?'<table><tr>'+['时间','工具','检索','状态','依据','耗时','人工核对','异常'].map(x=>'<th>'+x+'</th>').join('')+'</tr>'+d.events.map(e=>'<tr>'+[e.ts.slice(5,19).replace('T',' '),e.route+' · '+e.tool,e.backend,state[e.state],e.ids.join(' '),e.elapsed+' ms',e.vote==null?'—':e.vote?'正确':'有误',e.errors.join('；')||'—'].map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>':'<p>去问答页提一个问题，这里就会出现记录。</p>'
+}
+el('run').onclick=async()=>{el('run').disabled=true;el('msg').textContent='正在运行，不调用对话模型…'
+ try{let r=await fetch('/api/evaluate',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw Error();await load();el('msg').textContent='已更新离线评测。'}catch{el('msg').textContent='运行失败，请查看本机终端。'}finally{el('run').disabled=false}}
+load().catch(()=>el('msg').textContent='无法读取记录，请检查本机服务。')
+</script></html>

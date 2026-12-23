@@ -1,0 +1,615 @@
+{
+  "names": {
+    "C": "A型饰面板",
+    "S": "B型复合墙板",
+    "P": "C型展示挂板"
+  },
+  "alias": {
+    "C": "a型饰面板|a型面板|a板|样例a",
+    "S": "b型复合墙板|b型墙板|b板|样例b",
+    "P": "c型展示挂板|c型挂板|c板|样例c"
+  },
+  "topics": {
+    "size": "宽|高度|多高|多长|长度|尺寸|规格|幅面|定制|裁切",
+    "thick": "厚",
+    "core": "材料|构成|材质|基材|结构",
+    "edge": "截面|剖面|侧面",
+    "sample": "样品|拿样|寄样|小样",
+    "install": "安装|施工|上墙",
+    "brand": "贴牌|oem|标识",
+    "colors": "颜色|花色|纹理",
+    "scene": "用途|适用|场景",
+    "image": "主图|像素|分辨率",
+    "marketing": "文案|卖点|策划",
+    "report": "报告|证书|环保|甲醛|阻燃|防火|认证",
+    "promise": "价格|报价|多少钱|几块钱|质保|保修|寿命|包邮",
+    "supply": "发货|交期|库存|送达|物流",
+    "tiles": "旧砖|瓷砖|空鼓",
+    "plaster": "大白墙|掉粉|基层",
+    "wet": "湿区|浴室|卫生间|阳台|防水|潮湿",
+    "joint": "锁扣|拼接|接缝",
+    "damage": "破损|磕坏|货损|划伤|拒收",
+    "measure": "测量|量尺|怎么量",
+    "returns": "退货|退换|无理由",
+    "hole": "孔径|孔距|间距|打穿|盲孔|孔多大",
+    "accessory": "配件|通用|挂钩",
+    "load": "承重|挂多重|挂.*kg|挂.*公斤|重物",
+    "shape": "卷|弯|包柱|曲面|转角"
+  },
+  "labels": {
+    "size": "规格",
+    "thick": "厚度",
+    "core": "构成",
+    "edge": "截面",
+    "sample": "样品",
+    "install": "安装",
+    "brand": "标识",
+    "colors": "颜色",
+    "scene": "用途",
+    "image": "图片尺寸",
+    "marketing": "内容",
+    "report": "证明",
+    "promise": "报价/质保",
+    "supply": "物流",
+    "tiles": "旧砖翻新",
+    "plaster": "墙面基层",
+    "wet": "湿区",
+    "joint": "拼接",
+    "damage": "运输损坏",
+    "measure": "测量",
+    "returns": "退换",
+    "hole": "孔径孔距",
+    "accessory": "配件",
+    "load": "承重",
+    "shape": "形状"
+  },
+  "width_mm": 1000,
+  "rows": [
+    {
+      "id": "C01",
+      "product": "C",
+      "topics": [
+        "size"
+      ],
+      "title": "板幅",
+      "quote": "固定宽度 1000 mm，长度为 2100 或 2500 mm。宽度不支持非标定制。",
+      "answer": "固定宽度 1000 mm，长度为 2100 或 2500 mm。宽度不支持非标定制。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C01"
+    },
+    {
+      "id": "C02",
+      "product": "C",
+      "topics": [
+        "thick"
+      ],
+      "title": "标称厚度",
+      "quote": "样例标准厚度为 9 mm。",
+      "answer": "样例标准厚度为 9 mm。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C02"
+    },
+    {
+      "id": "C03",
+      "product": "C",
+      "topics": [
+        "core"
+      ],
+      "title": "层材构成",
+      "quote": "教学模型包含聚合物基板、印花膜与透明保护层。",
+      "answer": "教学模型包含聚合物基板、印花膜与透明保护层。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C03"
+    },
+    {
+      "id": "C04",
+      "product": "C",
+      "topics": [
+        "edge"
+      ],
+      "title": "截面",
+      "quote": "示意图使用单色致密截面；不绘制穿孔。",
+      "answer": "示意图使用单色致密截面；不绘制穿孔。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C04"
+    },
+    {
+      "id": "C05",
+      "product": "C",
+      "topics": [
+        "sample"
+      ],
+      "title": "样品",
+      "quote": "样品为 80 mm 见方的小方块，每单可申请两块。运费另行确认。",
+      "answer": "样品为 80 mm 见方的小方块，每单可申请两块。运费另行确认。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C05"
+    },
+    {
+      "id": "C06",
+      "product": "C",
+      "topics": [
+        "install"
+      ],
+      "title": "安装方式",
+      "quote": "需在平整干燥的基层上按示例工法粘贴。胶黏剂由施工人员核对。",
+      "answer": "需在平整干燥的基层上按示例工法粘贴。胶黏剂由施工人员核对。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C06"
+    },
+    {
+      "id": "C07",
+      "product": "C",
+      "topics": [
+        "brand"
+      ],
+      "title": "品牌标识",
+      "quote": "样例仅使用无品牌包装，不提供贴牌。",
+      "answer": "样例仅使用无品牌包装，不提供贴牌。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C07"
+    },
+    {
+      "id": "C08",
+      "product": "C",
+      "topics": [
+        "colors"
+      ],
+      "title": "饰面色系",
+      "quote": "演示色为砂白、雾蓝、墨绿三种。",
+      "answer": "演示色为砂白、雾蓝、墨绿三种。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C08"
+    },
+    {
+      "id": "C09",
+      "product": "C",
+      "topics": [
+        "scene"
+      ],
+      "title": "适用空间",
+      "quote": "样例用途为室内展台及办公室的非承重立面。",
+      "answer": "样例用途为室内展台及办公室的非承重立面。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C09"
+    },
+    {
+      "id": "C10",
+      "product": "C",
+      "topics": [
+        "image"
+      ],
+      "title": "主图尺寸",
+      "quote": "演示图使用 1200×1200 像素，竖图使用 1080×1620 像素。",
+      "answer": "演示图使用 1200×1200 像素，竖图使用 1080×1620 像素。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C10"
+    },
+    {
+      "id": "C11",
+      "product": "C",
+      "topics": [
+        "marketing"
+      ],
+      "title": "宣传文案",
+      "quote": "仅展示尺寸与样品色系；未经验证的性能不作为卖点。",
+      "answer": "仅展示尺寸与样品色系；未经验证的性能不作为卖点。",
+      "review": false,
+      "source": "data/sample_C.md",
+      "loc": "§ C11"
+    },
+    {
+      "id": "C12",
+      "product": "C",
+      "topics": [
+        "report"
+      ],
+      "title": "证明文件",
+      "quote": "现有样例不包含任何性能检测报告或环保等级。",
+      "answer": "现有样例不包含任何性能检测报告或环保等级。",
+      "review": true,
+      "source": "data/sample_C.md",
+      "loc": "§ C12"
+    },
+    {
+      "id": "C13",
+      "product": "C",
+      "topics": [
+        "promise"
+      ],
+      "title": "价格与质保",
+      "quote": "售价和质保尚未设定，请转人工复核。",
+      "answer": "售价和质保尚未设定，请转人工复核。",
+      "review": true,
+      "source": "data/sample_C.md",
+      "loc": "§ C13"
+    },
+    {
+      "id": "C14",
+      "product": "C",
+      "topics": [
+        "supply"
+      ],
+      "title": "交付",
+      "quote": "样例不承诺库存和送达日期；需人工确认。",
+      "answer": "样例不承诺库存和送达日期；需人工确认。",
+      "review": true,
+      "source": "data/sample_C.md",
+      "loc": "§ C14"
+    },
+    {
+      "id": "S01",
+      "product": "S",
+      "topics": [
+        "size"
+      ],
+      "title": "幅面与尺寸",
+      "quote": "常规幅面宽 450 或 900 mm，长度 2200 mm；特殊尺寸需确认。",
+      "answer": "常规幅面宽 450 或 900 mm，长度 2200 mm；特殊尺寸需确认。",
+      "review": false,
+      "source": "data/sample_S.md",
+      "loc": "§ S01"
+    },
+    {
+      "id": "S02",
+      "product": "S",
+      "topics": [
+        "thick"
+      ],
+      "title": "厚度",
+      "quote": "样例提供 6 mm 与 11 mm 两种厚度。",
+      "answer": "样例提供 6 mm 与 11 mm 两种厚度。",
+      "review": false,
+      "source": "data/sample_S.md",
+      "loc": "§ S02"
+    },
+    {
+      "id": "S03",
+      "product": "S",
+      "topics": [
+        "core"
+      ],
+      "title": "材料说明",
+      "quote": "虚构结构为矿物填料与树脂混合芯层、表面装饰膜。",
+      "answer": "虚构结构为矿物填料与树脂混合芯层、表面装饰膜。",
+      "review": false,
+      "source": "data/sample_S.md",
+      "loc": "§ S03"
+    },
+    {
+      "id": "S04",
+      "product": "S",
+      "topics": [
+        "colors"
+      ],
+      "title": "表面效果",
+      "quote": "样例包含云灰、米黄与斑点白三种饰面。",
+      "answer": "样例包含云灰、米黄与斑点白三种饰面。",
+      "review": false,
+      "source": "data/sample_S.md",
+      "loc": "§ S04"
+    },
+    {
+      "id": "S05",
+      "product": "S",
+      "topics": [
+        "wet"
+      ],
+      "title": "湿区限制",
+      "quote": "样例仅用于干区；卫生间及其他湿区须专项评估。",
+      "answer": "样例仅用于干区；卫生间及其他湿区须专项评估。",
+      "review": true,
+      "source": "data/sample_S.md",
+      "loc": "§ S05"
+    },
+    {
+      "id": "S06",
+      "product": "S",
+      "topics": [
+        "tiles"
+      ],
+      "title": "旧砖翻新",
+      "quote": "保留原瓷砖前必须确认基层无空鼓及松动；需要施工评估。",
+      "answer": "保留原瓷砖前必须确认基层无空鼓及松动；需要施工评估。",
+      "review": true,
+      "source": "data/sample_S.md",
+      "loc": "§ S06"
+    },
+    {
+      "id": "S07",
+      "product": "S",
+      "topics": [
+        "plaster"
+      ],
+      "title": "基层处理",
+      "quote": "墙面掉粉时应先清理并检查基层牢固度。",
+      "answer": "墙面掉粉时应先清理并检查基层牢固度。",
+      "review": false,
+      "source": "data/sample_S.md",
+      "loc": "§ S07"
+    },
+    {
+      "id": "S08",
+      "product": "S",
+      "topics": [
+        "joint"
+      ],
+      "title": "拼接方式",
+      "quote": "样例使用明缝拼接；不提供锁扣。",
+      "answer": "样例使用明缝拼接；不提供锁扣。",
+      "review": false,
+      "source": "data/sample_S.md",
+      "loc": "§ S08"
+    },
+    {
+      "id": "S09",
+      "product": "S",
+      "topics": [
+        "damage"
+      ],
+      "title": "收货检查",
+      "quote": "发现货损时先拍照并保存运单，提交人工处理记录。",
+      "answer": "发现货损时先拍照并保存运单，提交人工处理记录。",
+      "review": false,
+      "source": "data/sample_S.md",
+      "loc": "§ S09"
+    },
+    {
+      "id": "S10",
+      "product": "S",
+      "topics": [
+        "measure"
+      ],
+      "title": "测量记录",
+      "quote": "记录每面墙的净宽与净高，并标记门窗位置。",
+      "answer": "记录每面墙的净宽与净高，并标记门窗位置。",
+      "review": false,
+      "source": "data/sample_S.md",
+      "loc": "§ S10"
+    },
+    {
+      "id": "S11",
+      "product": "S",
+      "topics": [
+        "returns"
+      ],
+      "title": "退换规则",
+      "quote": "此为演示商品；实际退换由订单条款确定，须人工复核。",
+      "answer": "此为演示商品；实际退换由订单条款确定，须人工复核。",
+      "review": true,
+      "source": "data/sample_S.md",
+      "loc": "§ S11"
+    },
+    {
+      "id": "S12",
+      "product": "S",
+      "topics": [
+        "sample"
+      ],
+      "title": "样品",
+      "quote": "样片尺寸为 90×150 mm，可申请色样；不承诺免费运送。",
+      "answer": "样片尺寸为 90×150 mm，可申请色样；不承诺免费运送。",
+      "review": false,
+      "source": "data/sample_S.md",
+      "loc": "§ S12"
+    },
+    {
+      "id": "S13",
+      "product": "S",
+      "topics": [
+        "report"
+      ],
+      "title": "质量证明",
+      "quote": "仅有虚构技术说明，没有认证报告。",
+      "answer": "仅有虚构技术说明，没有认证报告。",
+      "review": true,
+      "source": "data/sample_S.md",
+      "loc": "§ S13"
+    },
+    {
+      "id": "S14",
+      "product": "S",
+      "topics": [
+        "promise"
+      ],
+      "title": "商务确认",
+      "quote": "报价、承诺交付时间和质保均需人工确认。",
+      "answer": "报价、承诺交付时间和质保均需人工确认。",
+      "review": true,
+      "source": "data/sample_S.md",
+      "loc": "§ S14"
+    },
+    {
+      "id": "P01",
+      "product": "P",
+      "topics": [
+        "size"
+      ],
+      "title": "外形规格",
+      "quote": "示例挂板幅面为 750×1500 mm，不接受异形裁切。",
+      "answer": "示例挂板幅面为 750×1500 mm，不接受异形裁切。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P01"
+    },
+    {
+      "id": "P02",
+      "product": "P",
+      "topics": [
+        "thick"
+      ],
+      "title": "挂板厚度",
+      "quote": "标称厚度为 20 mm。",
+      "answer": "标称厚度为 20 mm。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P02"
+    },
+    {
+      "id": "P03",
+      "product": "P",
+      "topics": [
+        "hole"
+      ],
+      "title": "孔位",
+      "quote": "孔径 12 mm，中心距 60 mm，示意图采用通孔。",
+      "answer": "孔径 12 mm，中心距 60 mm，示意图采用通孔。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P03"
+    },
+    {
+      "id": "P04",
+      "product": "P",
+      "topics": [
+        "accessory"
+      ],
+      "title": "配件匹配",
+      "quote": "仅使用样例规格配件；第三方挂钩需逐件核对。",
+      "answer": "仅使用样例规格配件；第三方挂钩需逐件核对。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P04"
+    },
+    {
+      "id": "P05",
+      "product": "P",
+      "topics": [
+        "load"
+      ],
+      "title": "载荷限制",
+      "quote": "没有载荷试验数据，禁止据此判断可以挂多少公斤。",
+      "answer": "没有载荷试验数据，禁止据此判断可以挂多少公斤。",
+      "review": true,
+      "source": "data/sample_P.md",
+      "loc": "§ P05"
+    },
+    {
+      "id": "P06",
+      "product": "P",
+      "topics": [
+        "shape"
+      ],
+      "title": "墙面形状",
+      "quote": "示例仅供平面展示，不支持包柱或曲面。",
+      "answer": "示例仅供平面展示，不支持包柱或曲面。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P06"
+    },
+    {
+      "id": "P07",
+      "product": "P",
+      "topics": [
+        "core"
+      ],
+      "title": "结构示意",
+      "quote": "教学结构为纤维复合芯板与哑光饰面膜。",
+      "answer": "教学结构为纤维复合芯板与哑光饰面膜。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P07"
+    },
+    {
+      "id": "P08",
+      "product": "P",
+      "topics": [
+        "edge"
+      ],
+      "title": "边缘",
+      "quote": "示意图四边做直线收口。",
+      "answer": "示意图四边做直线收口。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P08"
+    },
+    {
+      "id": "P09",
+      "product": "P",
+      "topics": [
+        "colors"
+      ],
+      "title": "样例颜色",
+      "quote": "颜色为靛蓝、岩白和浅赭。",
+      "answer": "颜色为靛蓝、岩白和浅赭。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P09"
+    },
+    {
+      "id": "P10",
+      "product": "P",
+      "topics": [
+        "scene"
+      ],
+      "title": "使用场合",
+      "quote": "用于室内展示陈列；不得作为承重墙。",
+      "answer": "用于室内展示陈列；不得作为承重墙。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P10"
+    },
+    {
+      "id": "P11",
+      "product": "P",
+      "topics": [
+        "wet"
+      ],
+      "title": "环境限制",
+      "quote": "开放阳台及潮湿区域不在样例适用范围内。",
+      "answer": "开放阳台及潮湿区域不在样例适用范围内。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P11"
+    },
+    {
+      "id": "P12",
+      "product": "P",
+      "topics": [
+        "sample"
+      ],
+      "title": "样品政策",
+      "quote": "提供纸质色卡；无实物小样。",
+      "answer": "提供纸质色卡；无实物小样。",
+      "review": false,
+      "source": "data/sample_P.md",
+      "loc": "§ P12"
+    },
+    {
+      "id": "P13",
+      "product": "P",
+      "topics": [
+        "install"
+      ],
+      "title": "安装",
+      "quote": "需要先核实墙体和固定件，再由人员确认安装方案。",
+      "answer": "需要先核实墙体和固定件，再由人员确认安装方案。",
+      "review": true,
+      "source": "data/sample_P.md",
+      "loc": "§ P13"
+    },
+    {
+      "id": "P14",
+      "product": "P",
+      "topics": [
+        "returns"
+      ],
+      "title": "退换",
+      "quote": "演示商品没有实际售后条款，需业务人工确认。",
+      "answer": "演示商品没有实际售后条款，需业务人工确认。",
+      "review": true,
+      "source": "data/sample_P.md",
+      "loc": "§ P14"
+    }
+  ]
+}
